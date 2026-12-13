@@ -31,15 +31,8 @@ class LocationAlertService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         trial = intent?.getBooleanExtra(EXTRA_TRIAL, false) ?: false
-        val started = try {
-            startForeground(NOTIFICATION_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
-            true
-        } catch (e: Exception) {
-            Log.e(TAG, "Foreground start refused", e)
-            CrashLog.save(this, e)
-            false
-        }
-        if (!started || !Alerts.hasLocationPermission(this)) {
+        val locationAllowed = startInForeground()
+        if (!locationAllowed || !Alerts.hasLocationPermission(this)) {
             deliver(null)
             return START_NOT_STICKY
         }
@@ -54,6 +47,32 @@ class LocationAlertService : Service() {
             deliver(null)
         }
         return START_NOT_STICKY
+    }
+
+    /**
+     * Android requires startForeground() after startForegroundService(), otherwise it kills the app.
+     * First as a location service; if Android refuses, as a short service (no position, but the SMS still goes out).
+     * Returns true when running as a location service.
+     */
+    private fun startInForeground(): Boolean {
+        val notification = buildNotification()
+        try {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Location foreground start refused", e)
+            CrashLog.save(this, e)
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE)
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Short foreground start refused", e)
+        }
+        return false
     }
 
     @SuppressLint("MissingPermission") // checked in onStartCommand
