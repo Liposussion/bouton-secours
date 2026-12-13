@@ -19,4 +19,4 @@ Application Android : un gros bouton rouge (widget plein écran) qui ouvre l'app
 ## Build
 
 GitHub Actions (`.github/workflows/android.yml`) à chaque push sur `main` : APK signé publié en release `v1.0.N`.
-Secrets requis (mêmes valeurs que Mon pote cuistot) : `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+Secrets requis : `ANDROID_KEYSTORE_BASE64` (fichier de clé .p12 en base64) et `ANDROID_KEYSTORE_PASSWORD`. Facultatifs : `ANDROID_KEY_ALIAS` (lu dans le fichier sinon), `ANDROID_KEY_PASSWORD` (mot de passe du fichier sinon). Clé propre à cette appli, fichier rangé sur le NAS.

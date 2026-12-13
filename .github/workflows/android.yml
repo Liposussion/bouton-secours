@@ -29,7 +29,8 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
-      # Same signing key as Mon pote cuistot (secrets copied into this repository by Pierre)
+      # Signing key of this app (secrets set by Pierre). Required: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD.
+      # Optional: ANDROID_KEY_ALIAS (read from the file otherwise), ANDROID_KEY_PASSWORD (store password otherwise).
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -43,10 +44,26 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
+      # Key alias: from the secret if set, otherwise the first (only) entry of the file
+      # (a file exported by Windows has a generated alias)
+      - name: Key alias
+        if: env.SIGNED == 'true'
+        env:
+          ALIAS_SECRET: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          alias="$ALIAS_SECRET"
+          if [ -z "$alias" ]; then
+            alias="$(keytool -list -v -storetype PKCS12 -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD \
+              | sed -n 's/^Alias name: //p' | head -1)"
+          fi
+          if [ -z "$alias" ]; then echo "::error::No key found in the signing file (wrong password?)"; exit 1; fi
+          echo "::add-mask::$alias"
+          echo "ANDROID_KEY_ALIAS=$alias" >> "$GITHUB_ENV"
+
       - name: Build release APK (with lint)
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle --no-daemon --build-cache assembleRelease lintRelease
 
