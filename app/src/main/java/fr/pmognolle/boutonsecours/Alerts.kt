@@ -53,7 +53,7 @@ object Alerts {
     }
 
     private fun prefix(context: Context, trial: Boolean): String =
-        if (trial) context.getString(R.string.sms_trial_prefix) else ""
+        if (trial) context.getString(R.string.sms_trial_prefix) + " " else ""
 
     /**
      * Sends [text] to every contact. Never throws: a failing contact must not stop the others
