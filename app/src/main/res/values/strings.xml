@@ -48,6 +48,9 @@
     <string name="sms_trial_prefix">[ESSAI, pas d\'inquiétude]</string>
     <string name="owner_default">ton proche</string>
 
+    <string name="crash_title">Dernier plantage (fais une capture et envoie-la)</string>
+    <string name="crash_clear">Effacer</string>
+    <string name="test_error">Échec de l\'essai : %1$s</string>
     <string name="no_dialer">Aucune application d\'appel trouvée.</string>
     <string name="notif_channel">Alerte secours</string>
     <string name="notif_location">Envoi de la position aux proches…</string>

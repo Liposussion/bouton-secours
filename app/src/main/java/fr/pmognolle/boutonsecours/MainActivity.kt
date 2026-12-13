@@ -62,6 +62,17 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.perm_location_button).setOnClickListener { requestLocation() }
 
         renderContacts()
+        renderCrash()
+    }
+
+    private fun renderCrash() {
+        val crash = CrashLog.read(this)
+        findViewById<View>(R.id.crash_panel).visibility = if (crash != null) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.crash_text).text = crash.orEmpty()
+        findViewById<Button>(R.id.crash_clear).setOnClickListener {
+            CrashLog.clear(this)
+            renderCrash()
+        }
     }
 
     override fun onResume() {
@@ -157,6 +168,16 @@ class MainActivity : Activity() {
     }
 
     private fun sendTest() {
+        try {
+            sendTrialMessages()
+        } catch (e: Exception) {
+            CrashLog.save(this, e)
+            renderCrash()
+            Toast.makeText(this, getString(R.string.test_error, e.toString()), Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun sendTrialMessages() {
         saveFields()
         val contacts = settings.contacts
         if (contacts.isEmpty() || !Alerts.hasSmsPermission(this)) {

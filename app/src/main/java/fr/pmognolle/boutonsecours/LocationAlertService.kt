@@ -36,6 +36,7 @@ class LocationAlertService : Service() {
             true
         } catch (e: Exception) {
             Log.e(TAG, "Foreground start refused", e)
+            CrashLog.save(this, e)
             false
         }
         if (!started || !Alerts.hasLocationPermission(this)) {
@@ -46,7 +47,12 @@ class LocationAlertService : Service() {
             cancellation.cancel()
             deliver(lastKnownLocation())
         }, TIMEOUT_MS)
-        requestCurrentLocation()
+        try {
+            requestCurrentLocation()
+        } catch (e: Exception) {
+            CrashLog.save(this, e)
+            deliver(null)
+        }
         return START_NOT_STICKY
     }
 
