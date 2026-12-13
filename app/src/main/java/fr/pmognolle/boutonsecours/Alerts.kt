@@ -63,7 +63,9 @@ object Alerts {
     fun sendSms(context: Context, contacts: List<AlertContact>, text: String): Int {
         if (!hasSmsPermission(context) || contacts.isEmpty()) return 0
         val sms = smsManager(context) ?: return 0
-        val parts = sms.divideMessage(text)
+        // Own split, not SmsManager.divideMessage(): on some phones (Samsung) it reads SIM details that need
+        // READ_PHONE_STATE as soon as the text has a non-GSM character (é is GSM, ê is not) and throws.
+        val parts = ArrayList(SmsSplitter.split(text))
         var sent = 0
         contacts.forEach { contact ->
             try {
