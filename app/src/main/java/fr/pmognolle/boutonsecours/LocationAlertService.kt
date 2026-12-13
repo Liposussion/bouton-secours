@@ -15,7 +15,6 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.util.Log
-import java.util.Locale
 
 /**
  * Short foreground service: gets the phone position (up to [TIMEOUT_MS]), sends it by SMS to the relatives, stops.
@@ -26,10 +25,12 @@ class LocationAlertService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private val cancellation = CancellationSignal()
     private var delivered = false
+    private var trial = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        trial = intent?.getBooleanExtra(EXTRA_TRIAL, false) ?: false
         val started = try {
             startForeground(NOTIFICATION_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
             true
@@ -91,19 +92,7 @@ class LocationAlertService : Service() {
         handler.removeCallbacksAndMessages(null)
 
         val settings = Settings(this)
-        val owner = Alerts.ownerLabel(this, settings)
-        val text = if (location != null) {
-            getString(
-                R.string.sms_location,
-                owner,
-                String.format(Locale.US, "%.6f", location.latitude),
-                String.format(Locale.US, "%.6f", location.longitude),
-                location.accuracy.toInt().coerceAtLeast(1),
-            )
-        } else {
-            getString(R.string.sms_no_location, owner)
-        }
-        Alerts.sendSms(this, settings.contacts, text)
+        Alerts.sendSms(this, settings.contacts, Alerts.positionText(this, settings, location, trial))
 
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -128,6 +117,8 @@ class LocationAlertService : Service() {
     }
 
     companion object {
+        /** Trial from the settings screen: same messages, with a "trial" prefix. */
+        const val EXTRA_TRIAL = "trial"
         private const val TAG = "BoutonSecours"
         private const val CHANNEL_ID = "alert"
         private const val NOTIFICATION_ID = 1

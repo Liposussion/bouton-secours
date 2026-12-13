@@ -163,7 +163,15 @@ class MainActivity : Activity() {
             Toast.makeText(this, R.string.test_impossible, Toast.LENGTH_LONG).show()
             return
         }
-        val sent = Alerts.sendSms(this, contacts, getString(R.string.sms_test, Alerts.ownerLabel(this, settings)))
+        // Same two messages as a real alert (alert, then position), each with a visible "trial" prefix
+        val sent = Alerts.sendSms(this, contacts, Alerts.alertText(this, settings, trial = true))
+        if (Alerts.hasLocationPermission(this)) {
+            startForegroundService(
+                Intent(this, LocationAlertService::class.java).putExtra(LocationAlertService.EXTRA_TRIAL, true),
+            )
+        } else {
+            Alerts.sendSms(this, contacts, Alerts.positionText(this, settings, null, trial = true))
+        }
         Toast.makeText(this, getString(R.string.test_sent, sent), Toast.LENGTH_LONG).show()
     }
 

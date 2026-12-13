@@ -27,8 +27,8 @@
     <string name="contacts_empty">Personne pour l\'instant.</string>
     <string name="add_contact">Ajouter une personne</string>
     <string name="remove_contact">Retirer</string>
-    <string name="send_test">Envoyer un SMS d\'essai</string>
-    <string name="test_sent">SMS d\'essai envoyé à %1$d personne(s).</string>
+    <string name="send_test">Envoyer les SMS d\'essai</string>
+    <string name="test_sent">SMS d\'alerte envoyé à %1$d personne(s). La position suit dans moins d\'une minute.</string>
     <string name="test_impossible">Ajoute au moins une personne et autorise les SMS d\'abord.</string>
     <string name="contact_no_number">Ce contact n\'a pas de numéro.</string>
 
@@ -45,7 +45,7 @@
     <string name="sms_alert">ALERTE : le bouton SECOURS vient d\'être utilisé sur le téléphone de %1$s. Le téléphone a ouvert l\'appel au %2$s. Appelle-le ou va le voir tout de suite.</string>
     <string name="sms_location">Position du téléphone de %1$s : https://maps.google.com/?q=%2$s,%3$s (à %4$d m près)</string>
     <string name="sms_no_location">Position du téléphone de %1$s introuvable.</string>
-    <string name="sms_test">Essai du bouton SECOURS de %1$s : tout va bien, pas d\'inquiétude.</string>
+    <string name="sms_trial_prefix">[ESSAI, pas d\'inquiétude] </string>
     <string name="owner_default">ton proche</string>
 
     <string name="no_dialer">Aucune application d\'appel trouvée.</string>

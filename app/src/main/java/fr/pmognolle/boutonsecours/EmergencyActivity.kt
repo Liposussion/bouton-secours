@@ -36,9 +36,8 @@ class EmergencyActivity : Activity() {
 
         if (alert) {
             guarded("Alert SMS") {
-                val owner = Alerts.ownerLabel(this, settings)
-                Alerts.sendSms(this, settings.contacts, getString(R.string.sms_alert, owner, settings.emergencyNumber))
-                if (!locating) Alerts.sendSms(this, settings.contacts, getString(R.string.sms_no_location, owner))
+                Alerts.sendSms(this, settings.contacts, Alerts.alertText(this, settings, trial = false))
+                if (!locating) Alerts.sendSms(this, settings.contacts, Alerts.positionText(this, settings, null, trial = false))
                 true
             }
         }

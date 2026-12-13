@@ -31,6 +31,30 @@ object Alerts {
     fun ownerLabel(context: Context, settings: Settings): String =
         settings.ownerName.ifBlank { context.getString(R.string.owner_default) }
 
+    /** First SMS: the alert. [trial] adds a visible "trial" prefix, the rest is word for word the real message. */
+    fun alertText(context: Context, settings: Settings, trial: Boolean): String =
+        prefix(context, trial) + context.getString(R.string.sms_alert, ownerLabel(context, settings), settings.emergencyNumber)
+
+    /** Second SMS: the position, or "not found". */
+    fun positionText(context: Context, settings: Settings, location: android.location.Location?, trial: Boolean): String {
+        val owner = ownerLabel(context, settings)
+        val text = if (location != null) {
+            context.getString(
+                R.string.sms_location,
+                owner,
+                String.format(java.util.Locale.US, "%.6f", location.latitude),
+                String.format(java.util.Locale.US, "%.6f", location.longitude),
+                location.accuracy.toInt().coerceAtLeast(1),
+            )
+        } else {
+            context.getString(R.string.sms_no_location, owner)
+        }
+        return prefix(context, trial) + text
+    }
+
+    private fun prefix(context: Context, trial: Boolean): String =
+        if (trial) context.getString(R.string.sms_trial_prefix) else ""
+
     /**
      * Sends [text] to every contact. Never throws: a failing contact must not stop the others
      * (and must never stop the emergency call). Returns how many sends were handed to the system.
