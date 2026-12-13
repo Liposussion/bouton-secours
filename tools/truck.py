@@ -65,7 +65,7 @@ if __name__ == "__main__":
     # Widget/app picture: natural proportions
     open(f"{res}/drawable/ic_truck.xml", "w").write(vector(196, 116, VW, VH))
     # Launcher foreground: 108x108, drawing scaled into the 66dp safe zone and centred
-    s = 64 / VW
+    s = 70 / VW
     tx, ty = (108 - VW * s) / 2, (108 - VH * s) / 2
     open(f"{res}/drawable/ic_launcher_foreground.xml", "w").write(vector(108, 108, 108, 108, round(tx, 2), round(ty, 2), round(s, 4)))
     open(f"{res}/drawable/ic_launcher_monochrome.xml", "w").write(vector(108, 108, 108, 108, round(tx, 2), round(ty, 2), round(s, 4), mono=True))
