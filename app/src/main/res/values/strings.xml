@@ -39,6 +39,7 @@
     <string name="perm_denied">Non autorisé</string>
     <string name="perm_ask">Autoriser</string>
     <string name="perm_settings">Ouvrir les réglages</string>
+    <string name="perm_sms_hint">Si Android affiche « accès refusé » : Paramètres > Applications > Bouton secours > ⋮ (en haut à droite) > Autoriser les paramètres restreints, puis touche Autoriser ici.</string>
     <string name="perm_location_hint">Pour la position, choisis « Pendant l\'utilisation de l\'appli » et laisse « Position exacte » activée.</string>
 
     <string name="sms_alert">ALERTE : le bouton SECOURS vient d\'être utilisé sur le téléphone de %1$s. Le téléphone a ouvert l\'appel au %2$s. Appelle-le ou va le voir tout de suite.</string>

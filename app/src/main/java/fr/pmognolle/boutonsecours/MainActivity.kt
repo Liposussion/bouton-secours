@@ -198,7 +198,10 @@ class MainActivity : Activity() {
     }
 
     private fun renderPermissions() {
-        renderPermission(R.id.perm_sms_status, R.id.perm_sms_button, R.string.perm_sms, Alerts.hasSmsPermission(this))
+        val sms = Alerts.hasSmsPermission(this)
+        renderPermission(R.id.perm_sms_status, R.id.perm_sms_button, R.string.perm_sms, sms)
+        // Sideloaded apps: Android blocks SMS until "restricted settings" are allowed for the app
+        findViewById<TextView>(R.id.perm_sms_hint).visibility = if (sms) View.GONE else View.VISIBLE
         renderPermission(
             R.id.perm_location_status,
             R.id.perm_location_button,

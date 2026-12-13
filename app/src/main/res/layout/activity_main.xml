@@ -145,6 +145,13 @@
                 android:text="@string/perm_ask" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/perm_sms_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/perm_sms_hint" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
