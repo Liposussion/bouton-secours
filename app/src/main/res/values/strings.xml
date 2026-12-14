@@ -3,6 +3,7 @@
     <string name="app_name">Bouton secours</string>
     <string name="widget_label">SECOURS (grand)</string>
     <string name="widget_description">Gros bouton rouge qui ouvre l\'appel aux secours</string>
+    <string name="widget_icon_name">Secours</string>
     <string name="widget_icon_label">SECOURS (petit)</string>
     <string name="widget_icon_widget_description">Petit bouton camion de pompiers, de la taille d\'une appli, qui ouvre l\'appel aux secours</string>
     <string name="widget_text">SECOURS</string>

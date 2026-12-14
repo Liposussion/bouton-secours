@@ -6,12 +6,12 @@
         <shape android:shape="rectangle">
             <solid android:color="@color/white" />
             <corners android:radius="26dp" />
-            <stroke android:width="6dp" android:color="@color/sos_red" />
+            <stroke android:width="5dp" android:color="@color/sos_red" />
         </shape>
     </item>
     <item
-        android:width="86dp"
-        android:height="51dp"
+        android:width="90dp"
+        android:height="53dp"
         android:drawable="@drawable/ic_truck"
         android:gravity="center" />
 </layer-list>
