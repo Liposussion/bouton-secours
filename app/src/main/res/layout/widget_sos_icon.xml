@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Small button laid out like an app on the home screen: square tile on top, name below.
-     No padding: the tile uses the whole cell width, like the launcher icons. -->
+     Bottom padding keeps the name's descenders and shadow inside the cell (the launcher clips at the edge). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center_horizontal"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingBottom="4dp">
 
     <ImageView
         android:id="@+id/widget_icon"
@@ -21,7 +22,7 @@
         android:id="@+id/widget_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="2dp"
         android:gravity="center"
         android:maxLines="1"
         android:shadowColor="#99000000"
