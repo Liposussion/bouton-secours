@@ -70,6 +70,13 @@
             android:layout_marginTop="4dp"
             android:text="@string/add_widget_hint" />
 
+        <Button
+            android:id="@+id/add_icon_widget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/add_icon_widget" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -45,7 +45,8 @@ class MainActivity : Activity() {
             if (checked && !Alerts.hasSmsPermission(this)) requestSms()
         }
 
-        findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
+        findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget(SosWidgetProvider::class.java) }
+        findViewById<Button>(R.id.add_icon_widget).setOnClickListener { pinWidget(SosIconWidgetProvider::class.java) }
         findViewById<Button>(R.id.try_button).setOnClickListener {
             saveFields()
             startActivity(Intent(this, EmergencyActivity::class.java).putExtra(EmergencyActivity.EXTRA_TRIAL, true))
@@ -99,10 +100,10 @@ class MainActivity : Activity() {
 
     // --- Widget ---
 
-    private fun pinWidget() {
+    private fun pinWidget(provider: Class<out EmergencyWidgetProvider>) {
         val manager = AppWidgetManager.getInstance(this)
         if (manager.isRequestPinAppWidgetSupported) {
-            manager.requestPinAppWidget(ComponentName(this, SosWidgetProvider::class.java), null, null)
+            manager.requestPinAppWidget(ComponentName(this, provider), null, null)
         } else {
             Toast.makeText(this, R.string.add_widget_unsupported, Toast.LENGTH_LONG).show()
         }

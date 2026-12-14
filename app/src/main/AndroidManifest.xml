@@ -62,5 +62,17 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/sos_widget_info" />
         </receiver>
+
+        <receiver
+            android:name=".SosIconWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_icon_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sos_icon_widget_info" />
+        </receiver>
     </application>
 </manifest>

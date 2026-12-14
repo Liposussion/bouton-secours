@@ -1,6 +1,6 @@
 # Bouton secours
 
-Application Android : un gros bouton rouge (widget plein écran) qui ouvre l'appel au 112, pensé pour qu'un enfant puisse appeler les secours.
+Application Android : un gros bouton rouge (widget plein écran, ou petit bouton 1x1 de la taille d'une appli) qui ouvre l'appel au 112, pensé pour qu'un enfant puisse appeler les secours.
 
 ## Fonctionnement
 
@@ -13,7 +13,7 @@ Application Android : un gros bouton rouge (widget plein écran) qui ouvre l'app
 
 1. Releases du dépôt > dernière version > `bouton-secours-1.0.N.apk`, à ouvrir sur le téléphone.
 2. Ouvrir « Bouton secours » : autoriser SMS et position, ajouter les proches, activer l'envoi, envoyer un SMS d'essai.
-3. « Ajouter le bouton sur l'écran d'accueil », puis appui long sur le bouton > tirer les bords pour qu'il prenne tout l'écran.
+3. « Ajouter le grand bouton sur l'écran d'accueil », puis appui long sur le bouton > tirer les bords pour qu'il prenne tout l'écran. Ou « Ajouter le petit bouton (taille d'une appli) » : camion de pompiers sur une case, non redimensionnable.
 4. Faire un essai réel du parcours jusqu'au clavier, sans appuyer sur le bouton vert.
 
 ## Build
